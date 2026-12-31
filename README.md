@@ -71,41 +71,64 @@ Custom OpenAI-compatible endpoint
 ### 1. Install
 
 ```bash
-git clone https://github.com/rostudio-ai/rostudio-ai.git
+git clone https://github.com/xb223/rostudio-ai.git
 cd rostudio-ai
 pnpm install
 ```
 
-### 2. Configure
-
-Copy the example environment file:
-
-```bash
-cp .env.example .env
-# Edit .env if you want default keys (keys are normally entered via the UI)
-```
-
-### 3. Run
+### 2. Run
 
 ```bash
 pnpm dev
 ```
 
-This starts the bridge (`http://127.0.0.1:8765`) and the UI (Vite dev server).
+This starts the bridge (`http://127.0.0.1:8765`) and the terminal CLI.
 
-### 4. Install the Studio plugin
+### 3. Install the Studio plugin
 
 - **From source:** `cd plugin && pnpm run build` (requires Rojo) → `dist/RoStudioAI.rbxm`
 - **Or use a release:** download `RoStudioAI.rbxm` from the Releases page and
   install it in Roblox Studio.
 
-### 5. Use
+### 4. Use the terminal CLI
 
-1. Open the UI, pick a provider, enter your API key, click **Test key**.
-2. Fetch models, pick one (optionally a separate planner/executor model).
-3. Install the plugin in Studio and connect (session token shown at startup).
-4. Chat: "Make the parts rainbow-colored and playtest it." The agent reads,
-   edits, playtests, reads errors, and fixes automatically.
+```
+> /provider
+Providers (50):
+  1. OpenAI (openai) [tools, vision, reasoning]
+  2. Anthropic (anthropic) [tools, vision]
+  ...
+> /provider 1
+Provider: OpenAI
+> /key my-key
+API key for OpenAI: sk-...
+Key valid — 6 models found.
+Key saved as "my-key".
+> /model
+Models for OpenAI:
+  1. gpt-4o [tools | vision | 128k ctx]
+  ...
+> /model 1
+Model: gpt-4o
+> Make a red part in Workspace and playtest it
+
+RoStudio-AI: I'll create a red Part in Workspace...
+  [tool] create_instance … [done]
+  [tool] start_playtest … [done]
+```
+
+**Commands:**
+- `/provider <name|#>` — pick an LLM provider
+- `/key <label>` — save & test an API key
+- `/model <name|#>` — pick a live model
+- `/mode <ask|plan|agent>` — set agent behavior
+- `/status` — show configuration
+- `/help` — show commands
+- `/exit` — quit
+
+Anything typed without a leading `/` is sent as a chat message to the agent.
+The agent automatically reads, edits, playtests, and debugs your Roblox game
+through tool calls, streaming results live in your terminal.
 
 ## Security
 
@@ -117,9 +140,9 @@ This starts the bridge (`http://127.0.0.1:8765`) and the UI (Vite dev server).
 ## Project structure
 
 ```
-/apps/ui          React + Vite + Tailwind UI
-/apps/bridge      Fastify + ws bridge server (adapters, agent loop, tools)
-/plugin           Roblox Studio plugin (Luau / Rojo)
+/apps/cli          Terminal CLI (chatbot interface)
+/apps/bridge       Fastify + ws bridge server (adapters, agent loop, tools)
+/plugin            Roblox Studio plugin (Luau / Rojo)
 /packages/providers   Provider registry + adapters
 /packages/tools   Zod-based Roblox tool registry
 /docs             Protocol documentation
