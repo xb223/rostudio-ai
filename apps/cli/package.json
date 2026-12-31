@@ -16,8 +16,7 @@
     "start": "node dist/index.js"
   },
   "dependencies": {
-    "chalk": "^5.3.0",
-    "axios": "^1.7.7"
+    "chalk": "^5.3.0"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",

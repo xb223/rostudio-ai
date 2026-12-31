@@ -2,7 +2,10 @@
  * RoStudio-AI Terminal CLI — Claude Code–style conversational chatbot.
  *
  * Just type and chat. The agent automatically reads, edits, playtests, and
- * debugs your Roblox game through tool calls. System-level slash commands:
+ * debugs your Roblox game through tool calls. The local bridge is started
+ * automatically as a background process — nothing opens in a browser.
+ *
+ * Slash commands:
  *   /provider  <name|#>   pick an LLM provider
  *   /key       <label>    save / test an API key
  *   /model     <name|#>   pick a live model
@@ -14,23 +17,13 @@
  * Anything else is sent as a chat message to the agent.
  */
 
+import { spawn, ChildProcess } from "child_process";
 import readline from "readline";
 import chalk from "chalk";
-import {
-  fetchProviders,
-  testKey,
-  fetchModels,
-  saveKey,
-  listKeys,
-  chatStream,
-  fetchHealth,
-  type Provider,
-  type Model,
-  type SavedKey,
-  type ChatMessage,
-} from "./api";
+import { fetchProviders, testKey, saveKey, listKeys, fetchHealth, type Provider, type Model, type SavedKey, type ChatMessage } from "./api";
 
 const BRIDGE_URL = process.env.ROSTUDIO_BRIDGE_URL ?? "http://127.0.0.1:8765";
+let bridgeProc: ChildProcess | null = null;
 
 // ---------------- state ----------------
 
@@ -41,6 +34,67 @@ let selectedModel: Model | null = null;
 let mode: "ask" | "plan" | "agent" = "agent";
 let bridgeConnected = false;
 let messages: ChatMessage[] = [];
+
+// ---------------- bridge lifecycle ----------------
+
+async function ensureBridgeRunning(): Promise<boolean> {
+  // Quick health check
+  try {
+    const res = await fetch(`${BRIDGE_URL}/api/v1/health`, { signal: AbortSignal.timeout(1500) });
+    if (res.ok) {
+      bridgeConnected = true;
+      return true;
+    }
+  } catch {
+    // bridge not running
+  }
+
+  // Start bridge as background process
+  log(chalk.gray("Starting bridge…"));
+  bridgeProc = spawn("npx", ["--filter", "@rostudio/bridge", "start"], {
+    cwd: process.cwd(),
+    stdio: ["ignore", "pipe", "pipe"],
+    detached: false,
+    env: { ...process.env, PORT: "8765", HOST: "127.0.0.1" },
+  });
+
+  bridgeProc.stdout?.on("data", (d) => {
+    const t = d.toString();
+    if (t.includes("listening")) {
+      bridgeConnected = true;
+    }
+  });
+  bridgeProc.stderr?.on("data", () => {});
+  bridgeProc.on("exit", () => {
+    bridgeConnected = false;
+    bridgeProc = null;
+  });
+
+  // Wait up to 15 seconds for it to come up
+  for (let i = 0; i < 30; i++) {
+    await new Promise((r) => setTimeout(r, 500));
+    try {
+      const res = await fetch(`${BRIDGE_URL}/api/v1/health`, { signal: AbortSignal.timeout(1000) });
+      if (res.ok) {
+        bridgeConnected = true;
+        log(chalk.green("Bridge ready."));
+        return true;
+      }
+    } catch {
+      // keep waiting
+    }
+  }
+
+  log(chalk.yellow("Bridge didn't start in time. You can still configure providers, but chat will fail."));
+  return false;
+}
+
+function stopBridge() {
+  if (bridgeProc) {
+    try { bridgeProc.kill(); } catch {}
+    bridgeProc = null;
+  }
+}
 
 // ---------------- UI ----------------
 
@@ -83,10 +137,11 @@ const help = () => {
 
 // ---------------- provider / model listing ----------------
 
-async function listProvidersSearch(search?: string) {
+async function listProvidersSearch(search?: string): Promise<Provider[]> {
   let providers: Provider[];
   try {
-    providers = await fetchProviders(BRIDGE_URL);
+    const res = await fetch(`${BRIDGE_URL}/api/v1/providers`, { signal: AbortSignal.timeout(5000) });
+    providers = (await res.json()) as Provider[];
   } catch (err) {
     log(chalk.red(`Failed to fetch providers: ${err instanceof Error ? err.message : String(err)}`));
     return [];
@@ -112,7 +167,7 @@ async function selectProviderByIndex(index: number) {
   apiKey = null;
   selectedKeyLabel = null;
   try {
-    const keys = await listKeys(BRIDGE_URL, p.id);
+    const keys = await listKeys(p.id);
     const def = keys.find((k) => k.isDefault) || keys[0];
     if (def) {
       selectedKeyLabel = def.label;
@@ -141,15 +196,16 @@ async function showProviders(search?: string) {
 }
 
 async function handleKey(label?: string) {
-  const provider = selectedProvider;
-  if (!provider) {
+  if (!selectedProvider) {
     log(chalk.red("No provider selected. Use /provider first."));
     return;
   }
 
+  const provider = selectedProvider;
+
   if (!label) {
     try {
-      const keys = await listKeys(BRIDGE_URL, provider.id);
+      const keys = await listKeys(provider.id);
       if (keys.length === 0) {
         log(chalk.yellow("No saved keys."));
       } else {
@@ -180,10 +236,10 @@ async function handleKey(label?: string) {
 
   log(chalk.gray("Testing key…"));
   try {
-    const result = await testKey(BRIDGE_URL, provider.id, key);
+    const result = await testKey(provider.id, key);
     if (result.ok) {
       log(chalk.green(`Key valid — ${result.modelCount ?? 0} models found.`));
-      await saveKey(BRIDGE_URL, provider.id, label, key, true);
+      await saveKey(provider.id, label, key, true);
       apiKey = key;
       selectedKeyLabel = label;
       log(chalk.green(`Key saved as "${label}".`));
@@ -208,8 +264,13 @@ async function showModels(search?: string) {
   log(chalk.gray("Fetching live models…"));
   let models: Model[];
   try {
-    const res = await fetchModels(BRIDGE_URL, selectedProvider.id, apiKey);
-    models = res.models;
+    const res = await fetch(`${BRIDGE_URL}/api/v1/providers/${selectedProvider.id}/models`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ apiKey }),
+      signal: AbortSignal.timeout(10000),
+    });
+    models = (await res.json()) as { providerId: string; models: Model[] }["models"];
   } catch (err) {
     log(chalk.red(`Failed to fetch models: ${err instanceof Error ? err.message : String(err)}`));
     return;
@@ -236,8 +297,14 @@ async function showModels(search?: string) {
 
 async function selectModelByIndex(index: number) {
   if (!selectedProvider || !apiKey) return;
-  const res = await fetchModels(BRIDGE_URL, selectedProvider.id, apiKey);
-  const m = res.models[index - 1];
+  const res = await fetch(`${BRIDGE_URL}/api/v1/providers/${selectedProvider.id}/models`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ apiKey }),
+    signal: AbortSignal.timeout(10000),
+  });
+  const models = (await res.json()) as { providerId: string; models: Model[] }["models"];
+  const m = models[index - 1];
   if (!m) {
     log(chalk.red("Invalid selection."));
     return;
@@ -289,76 +356,90 @@ async function sendChat(text: string) {
     log(chalk.red("No API key set. Use /key <label> first."));
     return;
   }
+  if (!bridgeConnected) {
+    log(chalk.red("Bridge not connected. Start the bridge first."));
+    return;
+  }
 
   messages.push({ role: "user", content: text });
 
   log("");
   log(chalk.bold(chalk.green("RoStudio-AI:")));
 
-  let toolResults: Array<{ name: string; input: string; output: string }> = [];
   let first = true;
 
   try {
-    await chatStream(
-      BRIDGE_URL,
-      {
+    const res = await fetch(`${BRIDGE_URL}/api/v1/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
         providerId: selectedProvider.id,
         apiKey,
         model: selectedModel.id,
         messages,
         temperature: 0.2,
         stream: true,
-      },
-      (chunk) => {
-        for (const line of chunk.split("\n")) {
-          const trimmed = line.trim();
-          if (!trimmed || !trimmed.startsWith("data:")) continue;
-          const data = trimmed.slice(5).trim();
-          if (data === "[DONE]") {
-            if (!first) process.stdout.write("\n");
-            first = false;
-            continue;
-          }
-          try {
-            const parsed = JSON.parse(data);
-            if (parsed.type === "text" && parsed.delta) {
-              process.stdout.write(parsed.delta);
-              first = false;
-            }
-            if (parsed.type === "toolCall") {
-              process.stdout.write(chalk.gray(`\n  [tool] ${parsed.toolName} …`));
-            }
-            if (parsed.type === "toolResult") {
-              process.stdout.write(chalk.gray(` [done]`));
-              toolResults.push({ name: parsed.toolName ?? "", input: parsed.toolArgs ?? "", output: parsed.toolArgs ?? "" });
-            }
-            if (parsed.type === "error") {
-              process.stdout.write(chalk.red(`\n  [error] ${parsed.error}`));
-            }
-          } catch {
-            // ignore malformed
-          }
-        }
-      },
-    );
+      }),
+      signal: AbortSignal.timeout(120000),
+    });
+
+    if (!res.ok || !res.body) {
+      throw new Error(`Chat failed: HTTP ${res.status}`);
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const parts = buffer.split("\n\n");
+      buffer = parts.pop() ?? "";
+      for (const part of parts) {
+        renderChunk(part);
+        first = false;
+      }
+    }
+    if (buffer.trim()) {
+      renderChunk(buffer);
+      first = false;
+    }
     if (!first) process.stdout.write("\n");
 
-    // Append assistant turn to history
     messages.push({ role: "assistant", content: "[streamed above]" });
-
-    // Feed tool results back so the agent can self-heal / continue
-    if (toolResults.length > 0 && mode === "agent") {
-      const summary = toolResults
-        .map((t) => `[tool] ${t.name}: ${t.output}`)
-        .join("\n");
-      messages.push({ role: "user", content: `Tool results:\n${summary}\nContinue if needed.` });
-      log(chalk.gray(`(${toolResults.length} tool result(s) fed back to agent)`));
-    }
   } catch (err) {
     log(chalk.red(`Chat failed: ${err instanceof Error ? err.message : String(err)}`));
   }
   log("");
   printPrompt();
+
+  function renderChunk(chunk: string) {
+    for (const line of chunk.split("\n")) {
+      const trimmed = line.trim();
+      if (!trimmed || !trimmed.startsWith("data:")) continue;
+      const data = trimmed.slice(5).trim();
+      if (data === "[DONE]") continue;
+      try {
+        const parsed = JSON.parse(data);
+        if (parsed.type === "text" && parsed.delta) {
+          process.stdout.write(parsed.delta);
+        }
+        if (parsed.type === "toolCall") {
+          process.stdout.write(chalk.gray(`\n  [tool] ${parsed.toolName} …`));
+        }
+        if (parsed.type === "toolResult") {
+          process.stdout.write(chalk.gray(` [done]`));
+        }
+        if (parsed.type === "error") {
+          process.stdout.write(chalk.red(`\n  [error] ${parsed.error}`));
+        }
+      } catch {
+        // ignore malformed
+      }
+    }
+  }
 }
 
 // ---------------- main ----------------
@@ -366,14 +447,7 @@ async function sendChat(text: string) {
 async function main() {
   header();
 
-  try {
-    const { status } = await fetchHealth(BRIDGE_URL);
-    bridgeConnected = status === "ok";
-    log(chalk.green(`Bridge: ${BRIDGE_URL}`));
-  } catch {
-    log(chalk.yellow(`Bridge not reachable at ${BRIDGE_URL}`));
-    log(chalk.gray("Start it:  pnpm --filter @rostudio/bridge dev"));
-  }
+  await ensureBridgeRunning();
   statusLine();
   log("");
 
@@ -393,6 +467,7 @@ async function main() {
     (async () => {
       if (line === "/exit" || line === "/quit") {
         log(chalk.gray("Goodbye."));
+        stopBridge();
         rl.close();
         process.exit(0);
       }
@@ -423,7 +498,6 @@ async function main() {
       if (line === "/mode") { await handleMode(); rl.prompt(); return; }
       if (line.startsWith("/mode ")) { await handleMode(line.slice(6).trim()); rl.prompt(); return; }
 
-      // Default: chat message
       await sendChat(line);
     })().catch((err) => {
       log(chalk.red(`Error: ${err instanceof Error ? err.message : String(err)}`));
@@ -432,12 +506,20 @@ async function main() {
   });
 
   rl.on("close", () => {
+    stopBridge();
     log(chalk.gray("Session ended."));
+    process.exit(0);
+  });
+
+  process.on("SIGINT", () => {
+    stopBridge();
+    log(chalk.gray("\nInterrupted. Goodbye."));
     process.exit(0);
   });
 }
 
 main().catch((err) => {
   console.error(chalk.red("Fatal:"), err);
+  stopBridge();
   process.exit(1);
 });

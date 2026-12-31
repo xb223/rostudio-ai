@@ -1,9 +1,9 @@
 /**
  * RoStudio-AI CLI API client.
- * Talks to the local bridge (http://127.0.0.1:8765 by default).
+ * Uses native fetch (Node 18+). No axios needed.
  */
 
-import axios, { AxiosInstance } from "axios";
+const BRIDGE_URL = process.env.ROSTUDIO_BRIDGE_URL ?? "http://127.0.0.1:8765";
 
 export interface Provider {
   id: string;
@@ -53,118 +53,46 @@ export interface ChatMessage {
   toolCallId?: string;
 }
 
-export function createApi(baseURL: string): AxiosInstance {
-  return axios.create({
-    baseURL,
-    headers: { "Content-Type": "application/json" },
-  });
+async function request(path: string, opts: Record<string, unknown> = {}): Promise<unknown> {
+  const res = await fetch(`${BRIDGE_URL}${path}`, {
+    headers: { "Content-Type": "application/json", ...(opts.headers as Record<string, string>) },
+    ...opts,
+  } as RequestInit);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const ct = res.headers.get("content-type") ?? "";
+  if (ct.includes("application/json")) return res.json();
+  return res.text();
 }
 
-export async function fetchProviders(baseURL: string): Promise<Provider[]> {
-  const { data } = await axios.get<Provider[]>(`${baseURL}/api/v1/providers`);
-  return data;
+export async function fetchProviders(): Promise<Provider[]> {
+  return (await request("/api/v1/providers")) as Provider[];
 }
 
-export async function fetchProvider(baseURL: string, id: string): Promise<Provider> {
-  const { data } = await axios.get<Provider>(`${baseURL}/api/v1/providers/${id}`);
-  return data;
-}
-
-export async function testKey(
-  baseURL: string,
-  providerId: string,
-  apiKey: string,
-): Promise<{ ok: boolean; modelCount?: number; error?: string; latencyMs?: number }> {
-  const { data } = await axios.post(`${baseURL}/api/v1/providers/${providerId}/test-key`, {
-    apiKey,
-  });
-  return data;
-}
-
-export async function fetchModels(
-  baseURL: string,
-  providerId: string,
-  apiKey: string,
-): Promise<{ providerId: string; models: Model[] }> {
-  const { data } = await axios.post(`${baseURL}/api/v1/providers/${providerId}/models`, {
-    apiKey,
-  });
-  return data;
-}
-
-export async function saveKey(
-  baseURL: string,
-  providerId: string,
-  label: string,
-  apiKey: string,
-  isDefault?: boolean,
-): Promise<{ ok: boolean; providerId: string; label: string }> {
-  const { data } = await axios.post(`${baseURL}/api/v1/keys`, {
-    providerId,
-    label,
-    apiKey,
-    isDefault,
-  });
-  return data;
-}
-
-export async function listKeys(baseURL: string, providerId: string): Promise<SavedKey[]> {
-  const { data } = await axios.get<SavedKey[]>(`${baseURL}/api/v1/keys/${providerId}`);
-  return data;
-}
-
-export async function setDefaultKey(baseURL: string, providerId: string, label: string): Promise<void> {
-  await axios.post(`${baseURL}/api/v1/keys/${providerId}/${encodeURIComponent(label)}/default`);
-}
-
-export async function chatStream(
-  baseURL: string,
-  body: {
-    providerId: string;
-    apiKey: string;
-    model: string;
-    messages: ChatMessage[];
-    temperature?: number | null;
-    stream?: boolean;
-  },
-  onChunk: (chunk: string) => void,
-): Promise<void> {
-  const res = await fetch(`${baseURL}/api/v1/chat`, {
+export async function testKey(providerId: string, apiKey: string): Promise<{ ok: boolean; modelCount?: number; error?: string; latencyMs?: number }> {
+  return (await request(`/api/v1/providers/${providerId}/test-key`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok || !res.body) {
-    throw new Error(`Chat failed: HTTP ${res.status}`);
-  }
-  const reader = res.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    const parts = buffer.split("\n\n");
-    buffer = parts.pop() ?? "";
-    for (const part of parts) {
-      onChunk(part + "\n\n");
-    }
-  }
-  // flush remaining
-  if (buffer.trim()) {
-    onChunk(buffer);
-  }
+    body: JSON.stringify({ apiKey }),
+  })) as { ok: boolean; modelCount?: number; error?: string; latencyMs?: number };
 }
 
-export async function fetchHealth(baseURL: string): Promise<{
-  status: string;
-  session: boolean;
-  version: string;
-}> {
-  const { data } = await axios.get<{ status: string; session: boolean; version: string }>(
-    `${baseURL}/api/v1/health`,
-  );
-  return data;
+export async function fetchModels(providerId: string, apiKey: string): Promise<{ providerId: string; models: Model[] }> {
+  return (await request(`/api/v1/providers/${providerId}/models`, {
+    method: "POST",
+    body: JSON.stringify({ apiKey }),
+  })) as { providerId: string; models: Model[] };
+}
+
+export async function saveKey(providerId: string, label: string, apiKey: string, isDefault?: boolean): Promise<{ ok: boolean; providerId: string; label: string }> {
+  return (await request(`/api/v1/keys`, {
+    method: "POST",
+    body: JSON.stringify({ providerId, label, apiKey, isDefault }),
+  })) as { ok: boolean; providerId: string; label: string };
+}
+
+export async function listKeys(providerId: string): Promise<SavedKey[]> {
+  return (await request(`/api/v1/keys/${providerId}`)) as SavedKey[];
+}
+
+export async function fetchHealth(): Promise<{ status: string; session: boolean; version: string }> {
+  return (await request("/api/v1/health")) as { status: string; session: boolean; version: string };
 }
