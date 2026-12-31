@@ -7,7 +7,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "pnpm --filter @rostudio/bridge dev & pnpm --filter @rostudio/ui dev",
+    "dev": "pnpm build && (pnpm --filter @rostudio/bridge dev & pnpm --filter @rostudio/ui dev)",
     "build": "pnpm --filter @rostudio/tools build && pnpm --filter @rostudio/providers build && pnpm --filter @rostudio/bridge build && pnpm --filter @rostudio/ui build",
     "lint": "pnpm --filter @rostudio/bridge lint && pnpm --filter @rostudio/ui lint && pnpm --filter @rostudio/providers lint && pnpm --filter @rostudio/tools lint",
     "typecheck": "pnpm --filter @rostudio/bridge typecheck && pnpm --filter @rostudio/ui typecheck && pnpm --filter @rostudio/providers typecheck && pnpm --filter @rostudio/tools typecheck",
