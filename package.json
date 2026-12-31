@@ -7,15 +7,15 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "pnpm build && (pnpm --filter @rostudio/bridge dev & pnpm --filter @rostudio/ui dev)",
-    "build": "pnpm --filter @rostudio/tools build && pnpm --filter @rostudio/providers build && pnpm --filter @rostudio/bridge build && pnpm --filter @rostudio/ui build",
-    "lint": "pnpm --filter @rostudio/bridge lint && pnpm --filter @rostudio/ui lint && pnpm --filter @rostudio/providers lint && pnpm --filter @rostudio/tools lint",
-    "typecheck": "pnpm --filter @rostudio/bridge typecheck && pnpm --filter @rostudio/ui typecheck && pnpm --filter @rostudio/providers typecheck && pnpm --filter @rostudio/tools typecheck",
-    "test": "pnpm --filter @rostudio/bridge test && pnpm --filter @rostudio/providers test && pnpm --filter @rostudio/tools test",
+    "dev": "pnpm build && (pnpm --filter @rostudio/bridge dev & pnpm --filter @rostudio/cli dev)",
+    "build": "pnpm --filter @rostudio/tools build && pnpm --filter @rostudio/providers build && pnpm --filter @rostudio/bridge build && pnpm --filter @rostudio/cli build",
+    "lint": "pnpm --filter @rostudio/bridge lint && pnpm --filter @rostudio/cli lint && pnpm --filter @rostudio/providers lint && pnpm --filter @rostudio/tools lint",
+    "typecheck": "pnpm --filter @rostudio/bridge typecheck && pnpm --filter @rostudio/cli typecheck && pnpm --filter @rostudio/providers typecheck && pnpm --filter @rostudio/tools typecheck",
+    "test": "pnpm --filter @rostudio/bridge test && pnpm --filter @rostudio/providers test && pnpm --filter @rostudio/tools test && pnpm --filter @rostudio/cli test",
     "test:watch": "pnpm --filter @rostudio/bridge test:watch",
     "format": "prettier --write \"apps/**/*\" \"packages/**/*\" \"plugin/**/*\"",
     "plugin:build": "cd plugin && rojo build --output dist/RoStudioAI.rbxm 2>/dev/null || echo 'rojo not installed; skipping .rbxm build'",
-    "postinstall": "pnpm --filter @rostudio/tools build && pnpm --filter @rostudio/providers build && pnpm --filter @rostudio/bridge build && pnpm --filter @rostudio/ui build"
+    "postinstall": "pnpm --filter @rostudio/tools build && pnpm --filter @rostudio/providers build && pnpm --filter @rostudio/bridge build && pnpm --filter @rostudio/cli build"
   },
   "workspaces": [
     "apps/*",

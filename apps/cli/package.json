@@ -1,0 +1,27 @@
+{
+  "name": "@rostudio/cli",
+  "private": true,
+  "version": "0.1.0",
+  "description": "RoStudio-AI terminal CLI: provider selection, keys, models, chat",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "rostudio": "./dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "axios": "^1.7.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.6.3",
+    "tsx": "^4.19.0"
+  }
+}
