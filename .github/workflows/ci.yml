@@ -24,7 +24,7 @@ jobs:
           cache: pnpm
       - name: Install system deps (keytar native build)
         run: sudo apt-get update -y && sudo apt-get install -y libsecret-1-dev
-      - run: pnpm install --frozen-lockfile --no-ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts=false
       - run: pnpm lint
 
   typecheck:
@@ -41,7 +41,7 @@ jobs:
           cache: pnpm
       - name: Install system deps (keytar native build)
         run: sudo apt-get update -y && sudo apt-get install -y libsecret-1-dev
-      - run: pnpm install --frozen-lockfile --no-ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts=false
       - run: pnpm typecheck
 
   test:
@@ -58,7 +58,7 @@ jobs:
           cache: pnpm
       - name: Install system deps (keytar native build)
         run: sudo apt-get update -y && sudo apt-get install -y libsecret-1-dev
-      - run: pnpm install --frozen-lockfile --no-ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts=false
       - run: pnpm test
 
   build-ui:
@@ -76,7 +76,7 @@ jobs:
           cache: pnpm
       - name: Install system deps (keytar native build)
         run: sudo apt-get update -y && sudo apt-get install -y libsecret-1-dev
-      - run: pnpm install --frozen-lockfile --no-ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts=false
       - run: pnpm --filter @rostudio/ui build
       - uses: actions/upload-artifact@v4
         with:
@@ -98,7 +98,7 @@ jobs:
           cache: pnpm
       - name: Install system deps (keytar native build)
         run: sudo apt-get update -y && sudo apt-get install -y libsecret-1-dev
-      - run: pnpm install --frozen-lockfile --no-ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts=false
       - name: Install Rojo
         run: npm install -g rojo
       - name: Build plugin

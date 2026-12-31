@@ -24,8 +24,7 @@
   ],
   "devDependencies": {
     "prettier": "^3.4.2",
-    "prettier-plugin-organize-imports": "^4.1.0",
-    "@biomejs/biome": "^1.9.4"
+    "prettier-plugin-organize-imports": "^4.1.0"
   },
   "pnpm": {
     "peerDependencyRules": {

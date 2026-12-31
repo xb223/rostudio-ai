@@ -3,4 +3,5 @@ packages:
   - packages/*
   - plugin
 allowBuilds:
+  esbuild: true
   keytar@7.9.0: true
