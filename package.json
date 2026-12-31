@@ -3,7 +3,6 @@
   "private": true,
   "version": "0.1.0",
   "description": "RoStudio-AI - AI agent connected to Roblox Studio, with live read/edit/playtest/debug capabilities",
-  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=20"
   },
