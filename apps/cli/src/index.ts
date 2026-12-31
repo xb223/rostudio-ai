@@ -52,7 +52,7 @@ async function ensureBridgeRunning(): Promise<boolean> {
 
   // Start bridge as background process
   log(chalk.gray("Starting bridge…"));
-  const bridgeScript = path.join(__dirname, "..", "bridge", "dist", "index.js");
+  const bridgeScript = path.join(__dirname, "..", "..", "bridge", "dist", "index.js");
   bridgeProc = spawn("node", [bridgeScript], {
     stdio: ["ignore", "pipe", "pipe"],
     detached: false,
