@@ -18,6 +18,7 @@
  */
 
 import { spawn, ChildProcess } from "child_process";
+import path from "path";
 import readline from "readline";
 import chalk from "chalk";
 import { fetchProviders, testKey, saveKey, listKeys, fetchHealth, type Provider, type Model, type SavedKey, type ChatMessage } from "./api";
@@ -51,8 +52,8 @@ async function ensureBridgeRunning(): Promise<boolean> {
 
   // Start bridge as background process
   log(chalk.gray("Starting bridge…"));
-  bridgeProc = spawn("npx", ["--filter", "@rostudio/bridge", "start"], {
-    cwd: process.cwd(),
+  const bridgeScript = path.join(__dirname, "..", "bridge", "dist", "index.js");
+  bridgeProc = spawn("node", [bridgeScript], {
     stdio: ["ignore", "pipe", "pipe"],
     detached: false,
     env: { ...process.env, PORT: "8765", HOST: "127.0.0.1" },
