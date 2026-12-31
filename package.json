@@ -1,0 +1,39 @@
+{
+  "name": "rostudio-ai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "RoStudio-AI - AI agent connected to Roblox Studio, with live read/edit/playtest/debug capabilities",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @rostudio/bridge dev & pnpm --filter @rostudio/ui dev",
+    "build": "pnpm --filter @rostudio/bridge build && pnpm --filter @rostudio/ui build",
+    "lint": "pnpm --filter @rostudio/bridge lint && pnpm --filter @rostudio/ui lint && pnpm --filter @rostudio/providers lint && pnpm --filter @rostudio/tools lint",
+    "typecheck": "pnpm --filter @rostudio/bridge typecheck && pnpm --filter @rostudio/ui typecheck && pnpm --filter @rostudio/providers typecheck && pnpm --filter @rostudio/tools typecheck",
+    "test": "pnpm --filter @rostudio/bridge test && pnpm --filter @rostudio/providers test && pnpm --filter @rostudio/tools test",
+    "test:watch": "pnpm --filter @rostudio/bridge test:watch",
+    "format": "prettier --write \"apps/**/*\" \"packages/**/*\" \"plugin/**/*\"",
+    "plugin:build": "cd plugin && rojo build --output dist/RoStudioAI.rbxm 2>/dev/null || echo 'rojo not installed; skipping .rbxm build'",
+    "postinstall": "pnpm --filter @rostudio/providers build"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "plugin"
+  ],
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "prettier-plugin-organize-imports": "^4.1.0",
+    "@biomejs/biome": "^1.9.4"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "allowedMissingPeerDependencies": [
+        "@types/node",
+        "ws"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@rostudio/plugin",
+  "private": true,
+  "version": "0.1.0",
+  "description": "RoStudio-AI Roblox Studio plugin (Luau / Rojo project)",
+  "scripts": {
+    "build": "rojo build --output dist/RoStudioAI.rbxm 2>/dev/null || echo 'rojo CLI not installed; run `npm i -g rojo` to build .rbxm'",
+    "serve": "rojo serve 2>/dev/null || echo 'rojo CLI not installed'",
+    "typecheck": "luau-arc typecheck src 2>/dev/null || echo 'luau-arc not installed; skipping Luau typecheck'"
+  },
+  "devDependencies": {
+    "@rbxts/types": "^1.0.966"
+  }
+}

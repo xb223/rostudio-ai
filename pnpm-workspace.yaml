@@ -1,0 +1,6 @@
+packages:
+  - apps/*
+  - packages/*
+  - plugin
+allowBuilds:
+  keytar@7.9.0: true

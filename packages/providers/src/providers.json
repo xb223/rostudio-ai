@@ -1,0 +1,1987 @@
+{
+  "$schema": "./providers.schema.json",
+  "version": "1.0.0",
+  "generated": "2026-12-31",
+  "description": "Declarative LLM provider registry for RoStudio-AI. Providers listed here are wired to adapters in packages/providers/src/adapters. Use the generic `openai-compatible` adapter unless the provider API differs (Anthropic, Gemini, Bedrock, Cohere, Vertex, Azure). New providers can be added by PR to this file alone.",
+  "providers": [
+    {
+      "id": "openai",
+      "displayName": "OpenAI",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.openai.com/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "OPENAI_API_KEY",
+      "logo": "https://cdn.simpleicons.org/openai",
+      "defaultModel": "gpt-4o",
+      "contextWindow": 128000,
+      "pricingUrl": "https://openai.com/api/pricing/",
+      "docsUrl": "https://platform.openai.com/docs/api-reference",
+      "models": [
+        {
+          "id": "gpt-4o",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "gpt-4o-mini",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "o1",
+          "contextWindow": 200000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "o1-mini",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": true
+        },
+        {
+          "id": "o3-mini",
+          "contextWindow": 200000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": true
+        },
+        {
+          "id": "gpt-4-turbo",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "Native OpenAI API. Also serves as the reference for every OpenAI-compatible provider.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": true,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "anthropic",
+      "displayName": "Anthropic",
+      "authType": "bearer",
+      "adapter": "anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/messages",
+      "keyEnv": "ANTHROPIC_API_KEY",
+      "logo": "https://cdn.simpleicons.org/anthropic",
+      "defaultModel": "claude-3-5-sonnet-20241022",
+      "contextWindow": 200000,
+      "pricingUrl": "https://www.anthropic.com/pricing",
+      "docsUrl": "https://docs.anthropic.com/claude/reference/messages-post",
+      "models": [
+        {
+          "id": "claude-3-5-sonnet-20241022",
+          "contextWindow": 200000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "claude-3-5-haiku-20241022",
+          "contextWindow": 200000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "claude-3-opus-20240229",
+          "contextWindow": 200000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "claude-3-haiku-20240307",
+          "contextWindow": 200000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "Dedicated adapter: Anthropic Messages API (not OpenAI-compatible).",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "gemini",
+      "displayName": "Google Gemini (AI Studio)",
+      "authType": "bearer",
+      "adapter": "gemini",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/models/{model}:streamGenerateContent",
+      "keyEnv": "GEMINI_API_KEY",
+      "logo": "https://cdn.simpleicons.org/google",
+      "defaultModel": "gemini-2.0-flash",
+      "contextWindow": 1048576,
+      "pricingUrl": "https://ai.google.dev/pricing",
+      "docsUrl": "https://ai.google.dev/api/rest",
+      "models": [
+        {
+          "id": "gemini-2.0-flash",
+          "contextWindow": 1048576,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "gemini-2.0-flash-lite",
+          "contextWindow": 1048576,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "gemini-2.5-pro-preview",
+          "contextWindow": 2000000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "gemini-2.5-flash-preview",
+          "contextWindow": 1048576,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "gemini-1.5-flash",
+          "contextWindow": 1048576,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "gemini-1.5-pro",
+          "contextWindow": 2000000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "Dedicated adapter: Google Generative Language API (generateContent / streamGenerateContent).",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": true,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "vertex-ai",
+      "displayName": "Google Vertex AI",
+      "authType": "google-cloud",
+      "adapter": "vertex",
+      "baseUrl": "https://{location}-aiplatform.googleapis.com",
+      "modelsEndpoint": "/v1/projects/{project}/locations/{location}/publishers/{publisher}/models",
+      "chatEndpoint": "/v1/projects/{project}/locations/{location}/publishers/{publisher}/models/{model}:streamRawPredict",
+      "keyEnv": "GOOGLE_APPLICATION_CREDENTIALS",
+      "logo": "https://cdn.simpleicons.org/googlecloud",
+      "defaultModel": "gemini-2.0-flash",
+      "contextWindow": 1048576,
+      "pricingUrl": "https://cloud.google.com/vertex-ai/pricing",
+      "docsUrl": "https://cloud.google.com/vertex-ai/generative-ai/docs",
+      "models": [],
+      "notes": "Dedicated adapter: Vertex AI requires GCP project/location credentials. Uses Application Default Credentials or service-account key file.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": true,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "azure-openai",
+      "displayName": "Azure OpenAI",
+      "authType": "api-key",
+      "adapter": "azure",
+      "baseUrl": "https://{resource}.openai.azure.com",
+      "modelsEndpoint": "/openai/models?api-version=2024-08-01-preview",
+      "chatEndpoint": "/openai/deployments/{deployment}/chat/completions?api-version=2024-08-01-preview",
+      "keyEnv": "AZURE_OPENAI_API_KEY",
+      "logo": "https://cdn.simpleicons.org/microsoftazure",
+      "defaultModel": "gpt-4o",
+      "contextWindow": 128000,
+      "pricingUrl": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/",
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/ai-services/openai/reference",
+      "models": [],
+      "notes": "Dedicated adapter: Azure uses deployment names in the URL path and an api-version query parameter. Resource name + deployment name are required.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": true,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "bedrock",
+      "displayName": "AWS Bedrock",
+      "authType": "aws",
+      "adapter": "bedrock",
+      "baseUrl": "https://bedrock-runtime.{region}.amazonaws.com",
+      "modelsEndpoint": "/",
+      "chatEndpoint": "/model/{modelId}/converse-stream",
+      "keyEnv": "AWS_ACCESS_KEY_ID",
+      "logo": "https://cdn.simpleicons.org/amazonaws",
+      "defaultModel": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "contextWindow": 200000,
+      "pricingUrl": "https://aws.amazon.com/bedrock/pricing/",
+      "docsUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/",
+      "models": [],
+      "notes": "Dedicated adapter: AWS Converse API with SigV4 signing. Requires AWS credentials + region. Model IDs are provider-qualified (anthropic., amazon., meta., etc.).",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "cohere",
+      "displayName": "Cohere",
+      "authType": "bearer",
+      "adapter": "cohere",
+      "baseUrl": "https://api.cohere.ai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat",
+      "keyEnv": "COHERE_API_KEY",
+      "logo": "https://cdn.simpleicons.org/cohere",
+      "defaultModel": "command-r-plus",
+      "contextWindow": 128000,
+      "pricingUrl": "https://cohere.com/pricing",
+      "docsUrl": "https://docs.cohere.com/reference/chat",
+      "models": [
+        {
+          "id": "command-r-plus",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "command-r",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "command-light",
+          "contextWindow": 4096,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "Dedicated adapter: Cohere Chat API (not OpenAI-compatible).",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "mistral",
+      "displayName": "Mistral AI",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "MISTRAL_API_KEY",
+      "logo": "https://cdn.simpleicons.org/mistral",
+      "defaultModel": "mistral-large-latest",
+      "contextWindow": 128000,
+      "pricingUrl": "https://mistral.ai/pricing/",
+      "docsUrl": "https://docs.mistral.ai/",
+      "models": [
+        {
+          "id": "mistral-large-latest",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "mistral-small-latest",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "mistral-nemo",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "open-mistral-7b",
+          "contextWindow": 32768,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "codestral-latest",
+          "contextWindow": 32768,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible chat/completions endpoint.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "deepseek",
+      "displayName": "DeepSeek",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.deepseek.com",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "DEEPSEEK_API_KEY",
+      "logo": "https://cdn.simpleicons.org/deepseek",
+      "defaultModel": "deepseek-chat",
+      "contextWindow": 128000,
+      "pricingUrl": "https://api.deepseek.com/price",
+      "docsUrl": "https://api.deepseek.com/",
+      "models": [
+        {
+          "id": "deepseek-chat",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "deepseek-reasoner",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": true
+        },
+        {
+          "id": "deepseek-coder",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible. deepseek-reasoner is their R1 reasoning model.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": true,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "xai",
+      "displayName": "xAI (Grok)",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.x.ai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "XAI_API_KEY",
+      "logo": "https://cdn.simpleicons.org/x",
+      "defaultModel": "grok-2-latest",
+      "contextWindow": 131072,
+      "pricingUrl": "https://x.ai/api",
+      "docsUrl": "https://docs.x.ai/api",
+      "models": [
+        {
+          "id": "grok-2-latest",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "grok-2-vision-latest",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "grok-2-mini-latest",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "grok-beta",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible chat/completions endpoint.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": true,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "groq",
+      "displayName": "Groq",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "GROQ_API_KEY",
+      "logo": "https://cdn.simpleicons.org/groq",
+      "defaultModel": "llama-3.3-70b-versatile",
+      "contextWindow": 131072,
+      "pricingUrl": "https://groq.com/pricing",
+      "docsUrl": "https://console.groq.com/docs",
+      "models": [
+        {
+          "id": "llama-3.3-70b-versatile",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "llama-3.1-8b-instant",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "gemma2-9b-it",
+          "contextWindow": 8192,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "mixtral-8x7b-32768",
+          "contextWindow": 32768,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible, high-throughput inference.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "together-ai",
+      "displayName": "Together AI",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.together.xyz/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "TOGETHER_API_KEY",
+      "logo": "https://cdn.simpleicons.org/together",
+      "defaultModel": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "contextWindow": 131072,
+      "pricingUrl": "https://together.ai/pricing",
+      "docsUrl": "https://docs.together.ai/reference/chat-completions",
+      "models": [
+        {
+          "id": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "meta-llama/Llama-3.1-8B-Instruct-Turbo",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+          "contextWindow": 32768,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible. Model IDs use org/name format.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "perplexity",
+      "displayName": "Perplexity",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.perplexity.ai",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "PERPLEXITY_API_KEY",
+      "logo": "https://cdn.simpleicons.org/perplexity",
+      "defaultModel": "sonar-pro",
+      "contextWindow": 128000,
+      "pricingUrl": "https://www.perplexity.ai/settings/api",
+      "docsUrl": "https://docs.perplexity.ai/docs/model-cards",
+      "models": [
+        {
+          "id": "sonar-pro",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "sonar",
+          "contextWindow": 128000,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "sonar-reasoning-pro",
+          "contextWindow": 128000,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": true
+        },
+        {
+          "id": "sonar-deep-research",
+          "contextWindow": 128000,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": true
+        }
+      ],
+      "notes": "OpenAI-compatible with built-in web search (sonar models).",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "fireworks-ai",
+      "displayName": "Fireworks AI",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "FIREWORKS_API_KEY",
+      "logo": "https://cdn.simpleicons.org/fireworks",
+      "defaultModel": "accounts/fireworks/models/llama-v3p3-70b-instruct",
+      "contextWindow": 131072,
+      "pricingUrl": "https://fireworks.ai/pricing",
+      "docsUrl": "https://docs.fireworks.ai/",
+      "models": [
+        {
+          "id": "accounts/fireworks/models/llama-v3p3-70b-instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "accounts/fireworks/models/llama-v3p1-405b-instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "accounts/fireworks/models/mixtral-8x7b-instruct",
+          "contextWindow": 32768,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible. Model IDs use accounts/fireworks/models/ format.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "cerebras",
+      "displayName": "Cerebras",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.cerebras.ai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "CEREBRAS_API_KEY",
+      "logo": "https://cdn.simpleicons.org/cerebras",
+      "defaultModel": "llama3.1-8b",
+      "contextWindow": 131072,
+      "pricingUrl": "https://cerebras.ai/pricing",
+      "docsUrl": "https://docs.cerebras.ai/",
+      "models": [
+        {
+          "id": "llama3.1-8b",
+          "contextWindow": 131072,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "llama3.1-70b",
+          "contextWindow": 131072,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "qwen-3-32b",
+          "contextWindow": 131072,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible, wafer-scale inference. Tool calling limited on some models.",
+      "capabilities": {
+        "supportsTools": false,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "sambanova",
+      "displayName": "SambaNova",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.sambanova.ai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "SAMBANOVA_API_KEY",
+      "logo": "https://cdn.simpleicons.org/sambanova",
+      "defaultModel": "Meta-Llama-3.1-8B-Instruct",
+      "contextWindow": 131072,
+      "pricingUrl": "https://cloud.sambanova.ai/pricing",
+      "docsUrl": "https://docs.sambanova.ai/",
+      "models": [
+        {
+          "id": "Meta-Llama-3.1-8B-Instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "Meta-Llama-3.1-70B-Instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "Meta-Llama-3.1-405B-Instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "hyperbolic",
+      "displayName": "Hyperbolic",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.hyperbolic.xyz/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "HYPERBOLIC_API_KEY",
+      "logo": "https://cdn.simpleicons.org/hyperbolic",
+      "defaultModel": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+      "contextWindow": 131072,
+      "pricingUrl": "https://hyperbolic.xyz/pricing",
+      "docsUrl": "https://docs.hyperbolic.xyz/",
+      "models": [
+        {
+          "id": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "meta-llama/Llama-3.3-70B-Instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "Qwen/Qwen2.5-72B-Instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "deepinfra",
+      "displayName": "DeepInfra",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.deepinfra.com/v1/openai",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "DEEPINFRA_API_KEY",
+      "logo": "https://cdn.simpleicons.org/deepinfra",
+      "defaultModel": "meta-llama/Llama-3.1-8B-Instruct",
+      "contextWindow": 131072,
+      "pricingUrl": "https://deepinfra.com/pricing",
+      "docsUrl": "https://deepinfra.com/docs",
+      "models": [
+        {
+          "id": "meta-llama/Llama-3.1-8B-Instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "meta-llama/Llama-3.1-70B-Instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "mistralai/Mixtral-8x22B-Instruct-v0.1",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible (note the /openai path segment).",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "novita",
+      "displayName": "Novita",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.novita.ai/v3/openai",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "NOVITA_API_KEY",
+      "logo": "https://cdn.simpleicons.org/novita",
+      "defaultModel": "meta-llama/llama-3.1-8b-instruct",
+      "contextWindow": 131072,
+      "pricingUrl": "https://novita.ai/pricing",
+      "docsUrl": "https://docs.novita.ai/",
+      "models": [
+        {
+          "id": "meta-llama/llama-3.1-8b-instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "meta-llama/llama-3.1-70b-instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "mistralai/mixtral-8x22b-instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible (/v3/openai path).",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "nebius",
+      "displayName": "Nebius",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.nebius.ai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "NEBIUS_API_KEY",
+      "logo": "https://cdn.simpleicons.org/nebius",
+      "defaultModel": "meta-llama/Llama-3.1-8B-Instruct",
+      "contextWindow": 131072,
+      "pricingUrl": "https://nebius.ai/pricing",
+      "docsUrl": "https://docs.nebius.ai/",
+      "models": [
+        {
+          "id": "meta-llama/Llama-3.1-8B-Instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "meta-llama/Llama-3.1-70B-Instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "moonshot",
+      "displayName": "Moonshot (Kimi)",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.moonshot.cn/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "MOONSHOT_API_KEY",
+      "logo": "https://cdn.simpleicons.org/moonshot",
+      "defaultModel": "kimi-k2-0905-preview",
+      "contextWindow": 128000,
+      "pricingUrl": "https://platform.moonshot.cn/pricing",
+      "docsUrl": "https://platform.moonshot.cn/docs",
+      "models": [
+        {
+          "id": "kimi-k2-0905-preview",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "kimi-k2-instruct",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "kimi-k2-turbo-preview",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "moonshot-v1-8k",
+          "contextWindow": 8192,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "moonshot-v1-32k",
+          "contextWindow": 32768,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "moonshot-v1-128k",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible. Long context (128k) is a hallmark.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "zhipu",
+      "displayName": "Zhipu (GLM)",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "ZHIPU_API_KEY",
+      "logo": "https://cdn.simpleicons.org/zhipu",
+      "defaultModel": "glm-4-flash",
+      "contextWindow": 128000,
+      "pricingUrl": "https://open.bigmodel.cn/price",
+      "docsUrl": "https://open.bigmodel.cn/dev/howto",
+      "models": [
+        {
+          "id": "glm-4-flash",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "glm-4-plus",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "glm-4v",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "glm-3-turbo",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": true,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "qwen",
+      "displayName": "Alibaba Qwen (DashScope)",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "DASHSCOPE_API_KEY",
+      "logo": "https://cdn.simpleicons.org/alibaba",
+      "defaultModel": "qwen-turbo",
+      "contextWindow": 131072,
+      "pricingUrl": "https://help.aliyun.com/zh/dashscope/developer-reference/pricing-qwen",
+      "docsUrl": "https://help.aliyun.com/zh/dashscope/developer-reference/api-details",
+      "models": [
+        {
+          "id": "qwen-turbo",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "qwen-plus",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "qwen-max",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "qwen-vl-max",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "qwen2.5-coder-32b-instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible mode on DashScope. Strong coding models.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": true,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "minimax",
+      "displayName": "MiniMax",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.minimaxi.chat/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "MINIMAX_API_KEY",
+      "logo": "https://cdn.simpleicons.org/minimax",
+      "defaultModel": "MiniMax-Text-01",
+      "contextWindow": 1000000,
+      "pricingUrl": "https://www.minimaxi.com/pricing",
+      "docsUrl": "https://api.minimaxi.chat/document",
+      "models": [
+        {
+          "id": "MiniMax-Text-01",
+          "contextWindow": 1000000,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "abab6.5-chat",
+          "contextWindow": 200000,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible. Ultra-long context (1M tokens).",
+      "capabilities": {
+        "supportsTools": false,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "ernie",
+      "displayName": "Baidu ERNIE",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/{model}",
+      "keyEnv": "ERNIE_API_KEY",
+      "logo": "https://cdn.simpleicons.org/baidu",
+      "defaultModel": "ernie-4.0-8k",
+      "contextWindow": 8192,
+      "pricingUrl": "https://cloud.baidu.com/product/ernie",
+      "docsUrl": "https://cloud.baidu.com/doc/ERNIE/refcode/130769",
+      "models": [
+        {
+          "id": "ernie-4.0-8k",
+          "contextWindow": 8192,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "ernie-3.5-8k",
+          "contextWindow": 8192,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "ernie-speed-8k",
+          "contextWindow": 8192,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "ernie-lite-8k",
+          "contextWindow": 8192,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible chat endpoint (path includes model name).",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "doubao",
+      "displayName": "ByteDance Doubao",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://ark.cn-beijing.volces.com/api/v3",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "DOUBAO_API_KEY",
+      "logo": "https://cdn.simpleicons.org/bytedance",
+      "defaultModel": "doubao-pro-32k",
+      "contextWindow": 32768,
+      "pricingUrl": "https://www.volcengine.com/docs/82379",
+      "docsUrl": "https://www.volcengine.com/docs/82379",
+      "models": [
+        {
+          "id": "doubao-pro-32k",
+          "contextWindow": 32768,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "doubao-lite-4k",
+          "contextWindow": 4096,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "doubao-pro-128k",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible (Ark API). Endpoint ID / model ID required.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "zero1",
+      "displayName": "01.AI",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.zero1.ai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "ZERO1_API_KEY",
+      "logo": "https://cdn.simpleicons.org/zerooneai",
+      "defaultModel": "Yi-Large",
+      "contextWindow": 131072,
+      "pricingUrl": "https://platform.01.ai/pricing",
+      "docsUrl": "https://platform.01.ai/docs",
+      "models": [
+        {
+          "id": "Yi-Large",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "Yi-Large-Turbo",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "Yi-Medium",
+          "contextWindow": 131072,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "Yi-Spark",
+          "contextWindow": 131072,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "ai21",
+      "displayName": "AI21",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.ai21.com/studio/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "AI21_API_KEY",
+      "logo": "https://cdn.simpleicons.org/ai21labs",
+      "defaultModel": "jamba-instruct",
+      "contextWindow": 256000,
+      "pricingUrl": "https://studio.ai21.com/pricing",
+      "docsUrl": "https://docs.ai21.com/reference",
+      "models": [
+        {
+          "id": "jamba-instruct",
+          "contextWindow": 256000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "jamba-1.5-large",
+          "contextWindow": 256000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "jamba-1.5-mini",
+          "contextWindow": 256000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "jurassic-2-mid",
+          "contextWindow": 8192,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible. Jamba is a Mamba-Transformer hybrid with large context.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "reka",
+      "displayName": "Reka",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.reka.ai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "REKA_API_KEY",
+      "logo": "https://cdn.simpleicons.org/reka",
+      "defaultModel": "reka-core",
+      "contextWindow": 131072,
+      "pricingUrl": "https://www.reka.ai/pricing",
+      "docsUrl": "https://docs.reka.ai/",
+      "models": [
+        {
+          "id": "reka-core",
+          "contextWindow": 131072,
+          "supportsTools": false,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "reka-flash",
+          "contextWindow": 131072,
+          "supportsTools": false,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "reka-edge",
+          "contextWindow": 131072,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible. Multimodal (vision) focus.",
+      "capabilities": {
+        "supportsTools": false,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "nvidia-nim",
+      "displayName": "NVIDIA NIM",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "NVIDIA_NIM_API_KEY",
+      "logo": "https://cdn.simpleicons.org/nvidia",
+      "defaultModel": "meta/llama-3.1-8b-instruct",
+      "contextWindow": 131072,
+      "pricingUrl": "https://build.nvidia.com/pricing",
+      "docsUrl": "https://docs.nvidia.com/nim/",
+      "models": [
+        {
+          "id": "meta/llama-3.1-8b-instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "meta/llama-3.1-405b-instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "nvidia/nemotron-4-340b-instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible. Model IDs use org/name format on build.nvidia.com.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "huggingface",
+      "displayName": "Hugging Face Inference",
+      "authType": "bearer",
+      "adapter": "huggingface",
+      "baseUrl": "https://api-inference.huggingface.co",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/models/{modelId}",
+      "keyEnv": "HF_TOKEN",
+      "logo": "https://cdn.simpleicons.org/huggingface",
+      "defaultModel": "meta-llama/Llama-3.1-8B-Instruct",
+      "contextWindow": 131072,
+      "pricingUrl": "https://huggingface.co/pro",
+      "docsUrl": "https://huggingface.co/docs/api-inference",
+      "models": [],
+      "notes": "Dedicated adapter: HF Inference API. Model-specific task URLs; tool calling via JSON fallback only.",
+      "capabilities": {
+        "supportsTools": false,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": false
+      }
+    },
+    {
+      "id": "replicate",
+      "displayName": "Replicate",
+      "authType": "bearer",
+      "adapter": "replicate",
+      "baseUrl": "https://api.replicate.com/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/models/{modelId}/predictions",
+      "keyEnv": "REPLICATE_API_TOKEN",
+      "logo": "https://cdn.simpleicons.org/replicate",
+      "defaultModel": "meta/meta-llama-3.1-8b-instruct",
+      "contextWindow": 131072,
+      "pricingUrl": "https://replicate.com/pricing",
+      "docsUrl": "https://replicate.com/docs/reference/http-api",
+      "models": [],
+      "notes": "Dedicated adapter: Replicate prediction API (polling-based streaming).",
+      "capabilities": {
+        "supportsTools": false,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "cloudflare-workers-ai",
+      "displayName": "Cloudflare Workers AI",
+      "authType": "bearer",
+      "adapter": "cloudflare",
+      "baseUrl": "https://api.cloudflare.com/client/v4/accounts/{accountId}/ai/run/",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/{modelId}",
+      "keyEnv": "CLOUDFLARE_API_TOKEN",
+      "logo": "https://cdn.simpleicons.org/cloudflare",
+      "defaultModel": "@hf/thebloke/llama-2-13b-chat-awq",
+      "contextWindow": 32768,
+      "pricingUrl": "https://workers.ai/pricing/",
+      "docsUrl": "https://developers.cloudflare.com/workers-ai/",
+      "models": [],
+      "notes": "Dedicated adapter: requires Cloudflare accountId in the base URL.",
+      "capabilities": {
+        "supportsTools": false,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": false
+      }
+    },
+    {
+      "id": "github-models",
+      "displayName": "GitHub Models",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://models.inference.ai.azure.com",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "GITHUB_TOKEN",
+      "logo": "https://cdn.simpleicons.org/github",
+      "defaultModel": "gpt-4o",
+      "contextWindow": 128000,
+      "pricingUrl": "https://github.com/marketplace/models",
+      "docsUrl": "https://docs.github.com/en/rest/models",
+      "models": [
+        {
+          "id": "gpt-4o",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "gpt-4o-mini",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "o1-mini",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": true
+        },
+        {
+          "id": "o1-preview",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "meta-llama/Llama-3.3-70B-Instruct",
+          "contextWindow": 131072,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "DeepSeek-R1",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": true
+        }
+      ],
+      "notes": "OpenAI-compatible endpoint hosted by GitHub (Azure-backed).",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "venice",
+      "displayName": "Venice",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.venice.ai/api/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "VENICE_API_KEY",
+      "logo": "https://cdn.simpleicons.org/veniceai",
+      "defaultModel": "llama-3.3-70b",
+      "contextWindow": 131072,
+      "pricingUrl": "https://venice.ai/pricing",
+      "docsUrl": "https://docs.venice.ai/",
+      "models": [
+        {
+          "id": "llama-3.3-70b",
+          "contextWindow": 131072,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "llama-3.1-405b",
+          "contextWindow": 131072,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible.",
+      "capabilities": {
+        "supportsTools": false,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "chutes",
+      "displayName": "Chutes",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://llm.chutes.ai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "CHUTES_API_KEY",
+      "logo": "https://cdn.simpleicons.org/chutes",
+      "defaultModel": "chutesai/Llama-3.3-70B-Instruct",
+      "contextWindow": 131072,
+      "pricingUrl": "https://chutes.ai/pricing",
+      "docsUrl": "https://docs.chutes.ai/",
+      "models": [
+        {
+          "id": "chutesai/Llama-3.3-70B-Instruct",
+          "contextWindow": 131072,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        },
+        {
+          "id": "chutesai/Mixtral-8x22B-Instruct-v0.1",
+          "contextWindow": 131072,
+          "supportsTools": false,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "OpenAI-compatible.",
+      "capabilities": {
+        "supportsTools": false,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "openrouter",
+      "displayName": "OpenRouter",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "logo": "https://cdn.simpleicons.org/openrouter",
+      "defaultModel": "openrouter/auto",
+      "contextWindow": 128000,
+      "pricingUrl": "https://openrouter.ai/pricing",
+      "docsUrl": "https://openrouter.ai/docs",
+      "models": [
+        {
+          "id": "openrouter/auto",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": true
+        },
+        {
+          "id": "anthropic/claude-3.5-sonnet",
+          "contextWindow": 200000,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "google/gemini-2.0-flash-exp",
+          "contextWindow": 1048576,
+          "supportsTools": true,
+          "supportsVision": true,
+          "supportsReasoning": false
+        },
+        {
+          "id": "deepseek/deepseek-chat",
+          "contextWindow": 128000,
+          "supportsTools": true,
+          "supportsVision": false,
+          "supportsReasoning": false
+        }
+      ],
+      "notes": "Aggregator/gateway. OpenAI-compatible; model IDs use provider/model format.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": true,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "litellm",
+      "displayName": "LiteLLM",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://{host}",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "LITELLM_API_KEY",
+      "logo": "https://cdn.simpleicons.org/litellm",
+      "defaultModel": "gpt-4o-mini",
+      "contextWindow": 128000,
+      "pricingUrl": "https://litellm.ai/pricing",
+      "docsUrl": "https://docs.litellm.ai/",
+      "models": [],
+      "notes": "Self-hosted gateway. User supplies base URL; OpenAI-compatible.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": true,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "vercel-ai-gateway",
+      "displayName": "Vercel AI Gateway",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://gateway.vercel.ai",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "VERCEL_AI_GATEWAY_TOKEN",
+      "logo": "https://cdn.simpleicons.org/vercel",
+      "defaultModel": "gpt-4o-mini",
+      "contextWindow": 128000,
+      "pricingUrl": "https://vercel.com/pricing",
+      "docsUrl": "https://vercel.com/docs/ai-gateway",
+      "models": [],
+      "notes": "OpenAI-compatible gateway with caching and rate limiting.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "requesty",
+      "displayName": "Requesty",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://router.requesty.ai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "REQUESTY_API_KEY",
+      "logo": "https://cdn.simpleicons.org/requesty",
+      "defaultModel": "gpt-4o-mini",
+      "contextWindow": 128000,
+      "pricingUrl": "https://requesty.ai/pricing",
+      "docsUrl": "https://docs.requesty.ai/",
+      "models": [],
+      "notes": "OpenAI-compatible router.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "portkey",
+      "displayName": "Portkey",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.portkey.ai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "PORTKEY_API_KEY",
+      "logo": "https://cdn.simpleicons.org/portkey",
+      "defaultModel": "gpt-4o-mini",
+      "contextWindow": 128000,
+      "pricingUrl": "https://portkey.io/pricing",
+      "docsUrl": "https://portkey.io/docs",
+      "models": [],
+      "notes": "AI gateway. OpenAI-compatible with observability.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "helicone",
+      "displayName": "Helicone",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": "https://api.helicone.ai/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": "HELICONE_API_KEY",
+      "logo": "https://cdn.simpleicons.org/helicone",
+      "defaultModel": "gpt-4o-mini",
+      "contextWindow": 128000,
+      "pricingUrl": "https://helicone.ai/pricing",
+      "docsUrl": "https://docs.helicone.ai/",
+      "models": [],
+      "notes": "LLM observability proxy. OpenAI-compatible.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "ollama",
+      "displayName": "Ollama",
+      "authType": "none",
+      "adapter": "openai-compatible",
+      "baseUrl": "http://localhost:11434/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": null,
+      "logo": "https://cdn.simpleicons.org/ollama",
+      "defaultModel": "llama3.1",
+      "contextWindow": 131072,
+      "pricingUrl": null,
+      "docsUrl": "https://github.com/ollama/ollama/blob/main/docs/openai.md",
+      "models": [],
+      "notes": "Local self-hosted. OpenAI-compatible endpoint. No auth required by default.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": true,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "lm-studio",
+      "displayName": "LM Studio",
+      "authType": "none",
+      "adapter": "openai-compatible",
+      "baseUrl": "http://localhost:1234/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": null,
+      "logo": "https://cdn.simpleicons.org/lmstudio",
+      "defaultModel": "local-model",
+      "contextWindow": 131072,
+      "pricingUrl": null,
+      "docsUrl": "https://lmstudio.ai/docs",
+      "models": [],
+      "notes": "Local self-hosted. OpenAI-compatible endpoint.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "llama-cpp-server",
+      "displayName": "llama.cpp server",
+      "authType": "none",
+      "adapter": "openai-compatible",
+      "baseUrl": "http://localhost:8080/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": null,
+      "logo": "https://cdn.simpleicons.org/llama",
+      "defaultModel": "local-model",
+      "contextWindow": 4096,
+      "pricingUrl": null,
+      "docsUrl": "https://github.com/ggerganov/llama.cpp/blob/master/examples/server/README.md",
+      "models": [],
+      "notes": "Local self-hosted. OpenAI-compatible endpoint.",
+      "capabilities": {
+        "supportsTools": false,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "vllm",
+      "displayName": "vLLM",
+      "authType": "none",
+      "adapter": "openai-compatible",
+      "baseUrl": "http://localhost:8000/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": null,
+      "logo": "https://cdn.simpleicons.org/vllm",
+      "defaultModel": "meta-llama/Llama-3.1-8B-Instruct",
+      "contextWindow": 131072,
+      "pricingUrl": null,
+      "docsUrl": "https://docs.vllm.ai/",
+      "models": [],
+      "notes": "Local self-hosted. OpenAI-compatible endpoint.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "jan",
+      "displayName": "Jan",
+      "authType": "none",
+      "adapter": "openai-compatible",
+      "baseUrl": "http://localhost:1337/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": null,
+      "logo": "https://cdn.simpleicons.org/jan",
+      "defaultModel": "local-model",
+      "contextWindow": 131072,
+      "pricingUrl": null,
+      "docsUrl": "https://jan.ai/",
+      "models": [],
+      "notes": "Local self-hosted. OpenAI-compatible endpoint.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "localai",
+      "displayName": "LocalAI",
+      "authType": "none",
+      "adapter": "openai-compatible",
+      "baseUrl": "http://localhost:8080/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": null,
+      "logo": "https://cdn.simpleicons.org/localai",
+      "defaultModel": "local-model",
+      "contextWindow": 131072,
+      "pricingUrl": null,
+      "docsUrl": "https://localai.io/",
+      "models": [],
+      "notes": "Local self-hosted. OpenAI-compatible endpoint.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "text-generation-webui",
+      "displayName": "text-generation-webui (oobabooga)",
+      "authType": "none",
+      "adapter": "openai-compatible",
+      "baseUrl": "http://localhost:5000/v1",
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": null,
+      "logo": "https://cdn.simpleicons.org/oobabooga",
+      "defaultModel": "local-model",
+      "contextWindow": 4096,
+      "pricingUrl": null,
+      "docsUrl": "https://github.com/oobabooga/text-generation-webui",
+      "models": [],
+      "notes": "Local self-hosted. OpenAI-compatible endpoint.",
+      "capabilities": {
+        "supportsTools": false,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    },
+    {
+      "id": "custom-openai-compatible",
+      "displayName": "Custom OpenAI-compatible endpoint",
+      "authType": "bearer",
+      "adapter": "openai-compatible",
+      "baseUrl": null,
+      "modelsEndpoint": "/models",
+      "chatEndpoint": "/chat/completions",
+      "keyEnv": null,
+      "logo": "https://cdn.simpleicons.org/openai",
+      "defaultModel": null,
+      "contextWindow": null,
+      "pricingUrl": null,
+      "docsUrl": null,
+      "models": [],
+      "notes": "User-supplied base URL and API key. Falls back to JSON-schema tool prompting if the model lacks native tool calling.",
+      "capabilities": {
+        "supportsTools": true,
+        "supportsVision": false,
+        "supportsReasoning": false,
+        "supportsStreaming": true
+      }
+    }
+  ]
+}
